@@ -7,6 +7,8 @@ def pll_costas(x):
     return np.arctan2(-np.imag(x),-np.real(x))
 
 def fll_atan(x,x1):
+  if x==0 or x1==0:
+    return 0.0
   if np.real(x)==0:
     t = np.pi/2
   else:
@@ -16,10 +18,11 @@ def fll_atan(x,x1):
   else:
     t1 = np.arctan(np.imag(x1)/np.real(x1))
   d = t - t1
+  # Costas phase repeats every pi radians.
   if d>np.pi/2:
-    d = np.pi-d
+    d -= np.pi
   if d<-np.pi/2:
-    d = -np.pi-d
+    d += np.pi
   return d
 
 def fll_atan2(a,b):
